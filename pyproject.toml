@@ -1,0 +1,16 @@
+[project]
+name = "bahana-court"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168.4",
+    "python-multipart>=0.0.37",
+    "sarvamai>=0.1.52",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "uvicorn>=0.58.0",
+]
