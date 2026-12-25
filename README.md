@@ -4,6 +4,8 @@
 
 *Bahana* (बहाना) means "excuse". Say what you're putting off and why. A talking court argues your case, the judge rules, and the court clerk hands you the first step, ready to use: the message to your landlord, the complaint email, the call script.
 
+**Try it:** https://bahana-court.vercel.app
+
 Built for the Sarvam Year-End Hackathon 2026 · Track: **Stop Procrastinating** · English, हिन्दी, తెలుగు, தமிழ்
 
 ## Why
