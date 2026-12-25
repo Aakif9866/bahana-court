@@ -141,4 +141,10 @@ def test_busy_model_is_retried_then_reported(web, monkeypatch):
 
     court.client.decisions.create = busy
     r = web.post()
-    assert (r.status_code, r.json(), len(calls)) == (429, {"detail": "busy"}, 3)
+    assert (r.status_code, r.json(), len(calls)) == (429, {"detail": "busy"}, 4)
+
+
+def test_hindi_draft_does_not_guess_gender(web):
+    good = CARD | {"draft": "नमस्ते, मुझे मदद चाहिए।"}
+    web.cards = [CARD | {"draft": "मैं यह संदेश भेज रहा हूँ।"}, good]
+    assert web.post(lang="hi-IN").json()["draft"] == good["draft"]

@@ -3,238 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bahana Court: put your excuse on trial</title>
-<meta name="description" content="Say what you're putting off. A talking court tries your excuse, and the clerk hands you the first step, already done.">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%23b4246a'/><text x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>B</text></svg>">
+<title>Bahana Court: start what you're putting off</title>
+<meta name="description" content="Tell it what you're putting off. It finds out why, then does the hard first part with you, in English, Hindi, Telugu or Tamil.">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%230f5e59'/><path d='M9 16.5l5 5 9-11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono&family=Instrument+Serif:ital@1&display=swap">
-<style>
-:root{--page:#000;--surface:#050507;--card:#0a0a0d;--raised:#111116;--line:#1c1c22;--line-strong:#2b2b33;--ink:#f2f2f5;--muted:#a3a3b0;--faint:#8a8a97;
---accent:#a78bfa;--grad:linear-gradient(135deg,#e11d48,#7c3aed);--grad-text:linear-gradient(100deg,#fb923c,#f43f5e 35%,#a855f7 68%,#38bdf8);
---pros:#fb7185;--def:#38bdf8;--judge:#fbbf24;--clerk:#34d399;--ease:cubic-bezier(.16,1,.3,1);color-scheme:dark}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 Geist,system-ui,"Noto Sans Devanagari","Noto Sans Telugu","Noto Sans Tamil",sans-serif;-webkit-font-smoothing:antialiased}html,body{overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:9;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
-.sky{position:absolute;inset:0 0 auto;height:560px;overflow:hidden;pointer-events:none}
-.aurora{position:absolute;top:-60px;left:50%;width:150px;height:90px;margin-left:-75px;border-radius:50%;background:conic-gradient(from 210deg,#fb923c,#f43f5e,#a855f7,#38bdf8,#fb923c);filter:blur(25px);scale:4;opacity:.3;pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(12px,8px) rotate(40deg)}}
-main,header,footer{position:relative;max-width:680px;margin:auto;padding:0 20px}
-header{display:flex;align-items:center;gap:10px;padding-top:18px;font-weight:600}
-.mark{width:28px;height:28px;border-radius:8px 12px;background:var(--grad);display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
-header button{margin-left:auto}
-h1{font-size:clamp(40px,11vw,68px);line-height:1.05;letter-spacing:-.04em;font-weight:600;margin:52px 0 14px;text-wrap:balance}
-:lang(hi) h1,:lang(te) h1,:lang(ta) h1{font-size:clamp(32px,8.5vw,54px);line-height:1.3;letter-spacing:0}
-h1 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
-h2{font-size:22px;line-height:1.35;font-weight:600;margin:0 0 6px;text-wrap:balance}
-p{margin:0 0 12px;text-wrap:pretty}.lede{color:var(--muted);font-size:19px;margin-bottom:26px}.small{font-size:14px;color:var(--faint)}
-.langs{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0 0 14px}.langs label{position:relative;cursor:pointer}
-.langs input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.langs span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:99px;color:var(--muted);transition:.15s}
-.langs input:checked+span{background:var(--ink);color:#000;border-color:var(--ink)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 1px 0 rgba(255,255,255,.03) inset}
-textarea,input[type=datetime-local]{width:100%;background:transparent;color:var(--ink);border:0;font:inherit;resize:vertical;outline:0}
-.box{border:1px solid var(--line-strong);border-radius:14px;padding:12px;background:var(--surface)}.box:focus-within{border-color:var(--accent)}
-textarea::placeholder{color:var(--faint)}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-button,.btn{font:inherit;font-weight:500;font-size:16px;min-height:46px;padding:8px 20px;border-radius:99px;border:1px solid var(--line-strong);background:var(--raised);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:scale .15s,opacity .15s,border-color .15s}
-button:active,.btn:active{scale:.97}button:disabled{opacity:.5;cursor:default}
-.primary{background:var(--grad);border:0;color:#fff;font-weight:600;flex:1;min-width:190px}.solid{background:var(--ink);color:#000;border-color:var(--ink)}
-.quiet{background:none;border:0;color:var(--muted);padding:8px 6px;text-decoration:underline;text-underline-offset:4px}
-:focus-visible,.langs input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}textarea:focus-visible{outline:0}
-.mic.on{background:#e11d48;border-color:#e11d48;color:#fff}.dot{width:10px;height:10px;border-radius:50%;background:#e11d48}.mic.on .dot{background:#fff;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.25}}
-.chips{display:grid;gap:8px;margin-top:22px}.chips button{justify-content:flex-start;text-align:left;border-radius:14px;color:var(--muted);font-weight:400;background:var(--card);border-color:var(--line)}
-.role{--c:var(--accent);position:relative;opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .3s}
-.role.in{opacity:1;transform:none}.role.talk{border-color:var(--c)}
-.role::before{content:"";position:absolute;top:-1px;left:18px;width:40px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--c),transparent)}
-.role b{display:block;font:500 13px "Geist Mono",ui-monospace,monospace;color:var(--c);margin-bottom:4px}.role p{font-size:19px;line-height:1.55;margin:0}
-.p{--c:var(--pros)}.d{--c:var(--def)}.j{--c:var(--judge)}.c{--c:var(--clerk)}
-.verdict{text-align:center;padding:26px 18px}.stamp{display:inline-block;font-size:30px;line-height:1.3;font-weight:700;border:3px solid var(--judge);color:var(--judge);padding:6px 20px;border-radius:10px 20px;rotate:-4deg;margin-bottom:14px}
-.in .stamp{animation:stamp .4s var(--ease)}@keyframes stamp{from{scale:1.8;opacity:0}}
-meter{width:100%;height:10px;display:block;margin:4px 0 6px}
-.sentence{font-size:22px!important;font-weight:600}.time{font:500 34px "Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-.err{border-color:#fb7185;color:#fecdd3}.done{color:var(--clerk)}
-.wait{text-align:center;color:var(--muted);padding:34px 0}.wait i{display:inline-block;font-style:normal;font-size:40px;animation:knock 1s infinite var(--ease);transform-origin:80% 80%}@keyframes knock{50%{rotate:-28deg}}
-ul{list-style:none;padding:0;margin:8px 0}li{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:12px;justify-content:space-between}
-footer{padding:36px 20px 48px;color:var(--faint);font-size:14px}
-.kind .role p{font-size:20px}
-@media (hover:hover){button:hover,.btn:hover{border-color:var(--faint)}.primary:hover,.solid:hover{opacity:.88}}
-@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="sky" aria-hidden="true"><div class="aurora"></div></div>
-<header><span class="mark" aria-hidden="true">BC</span>Bahana Court<button id="mute" type="button" aria-pressed="false"></button></header>
+<svg hidden><symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol></svg>
+<header>
+  <button type="button" id="brand">Bahana Court</button>
+  <button type="button" id="sound" class="link"></button>
+  <select id="lang"></select>
+</header>
 <main>
-<section id="home">
-  <h1 id="title"></h1>
-  <p class="lede" data-t="lede"></p>
-  <fieldset class="langs" id="langs" aria-label="Language"></fieldset>
-  <form id="form">
-    <div class="box"><label class="small" for="say" data-t="ask"></label><textarea id="say" rows="4" maxlength="800" required minlength="3"></textarea></div>
-    <div class="row"><button type="button" class="mic" data-for="say"><span class="dot"></span><span></span></button><button class="primary" data-t="go"></button></div>
-  </form>
-  <div class="chips" id="chips"></div>
-</section>
-<div id="error" class="card err" role="alert" hidden></div>
-<div id="wait" class="wait" role="status" hidden><i aria-hidden="true">🔨</i><p data-t="wait"></p></div>
-<section id="court" hidden aria-live="polite"></section>
-<section id="record" hidden><h2 data-t="record"></h2><p class="small" id="tally"></p><ul id="cases"></ul><button type="button" class="quiet" id="clear" data-t="clear"></button></section>
+  <p id="error" role="alert" hidden></p>
+
+  <section id="home">
+    <h1 tabindex="-1" data-t="title"></h1>
+    <p class="lede" data-t="lede"></p>
+    <form id="say-form">
+      <div class="field">
+        <label for="say" class="sr" data-t="say"></label>
+        <textarea id="say" rows="4" maxlength="800" minlength="3" required></textarea>
+        <div class="bar"><button type="button" class="mic" data-for="say"><svg aria-hidden="true"><use href="#i-mic"/></svg><span></span></button><button class="main" data-t="go"></button></div>
+      </div>
+    </form>
+    <h2 class="small" data-t="eg"></h2>
+    <ul class="list" id="examples"></ul>
+    <div id="record" hidden>
+      <h2 class="small" data-t="record"></h2>
+      <ul class="list" id="cases"></ul>
+      <p class="small"><span id="tally"></span> <button type="button" class="link" id="clear" data-t="clear"></button></p>
+    </div>
+  </section>
+
+  <section id="wait" hidden><h1 tabindex="-1" class="soft" role="status"></h1><div class="line" aria-hidden="true"></div></section>
+
+  <section id="ask" hidden>
+    <p class="small" id="step"></p>
+    <h1 tabindex="-1" id="question"></h1>
+    <form id="ask-form">
+      <div class="field">
+        <label for="answer" class="sr" data-t="answer"></label>
+        <textarea id="answer" rows="3" maxlength="500" required></textarea>
+        <div class="bar"><button type="button" class="mic" data-for="answer"><svg aria-hidden="true"><use href="#i-mic"/></svg><span></span></button><button class="main" data-t="go"></button></div>
+      </div>
+      <button type="button" class="link" id="skip" data-t="skip"></button>
+    </form>
+  </section>
+
+  <section id="confirm" hidden>
+    <h1 tabindex="-1" data-t="right"></h1>
+    <p class="quote" id="understood"></p>
+    <div class="row" id="agree"><button type="button" class="main" id="yes" data-t="yes"></button><button type="button" id="no" data-t="no"></button></div>
+    <form id="fix-form" hidden>
+      <div class="field">
+        <label for="fix" class="small" data-t="fix"></label>
+        <textarea id="fix" rows="3" maxlength="600" required></textarea>
+        <div class="bar"><button type="button" class="mic" data-for="fix"><svg aria-hidden="true"><use href="#i-mic"/></svg><span></span></button><button class="main" data-t="go"></button></div>
+      </div>
+    </form>
+  </section>
+
+  <section id="result" hidden></section>
+  <section id="care" hidden></section>
 </main>
 <footer><p data-t="privacy"></p><p data-t="fun"></p></footer>
-<script>
-"use strict";
-const T={
-"en-IN":{name:"English",h:["Put your excuse on ","trial","."],lede:"Say what you're putting off, and why. A talking court tries your excuse. Then the clerk hands you the first step, already done.",ask:"What are you avoiding, and what's your excuse?",go:"Take it to court",mic:"Speak",stop:"Stop",hearing:"Listening back…",wait:"The court is reading your statement…",mute:"Mute",unmute:"Unmute",prosecutor:"Prosecutor",defender:"Your defender",judge:"Judge",clerk:"Court clerk",
-guilty:"Excuse rejected",reduced:"Partly excused",accepted:"Fair excuse",dismissed:"Case dismissed",believe:"How believable the excuse is",yours:"Your sentence: two minutes",start:"Start 2 minutes",ready:"Your first step is ready",blanks:"Fill in anything in [square brackets] before you send it.",share:"Share",copy:"Copy",copied:"Copied",email:"Open in email",remind:"Remind me at",cal:"Add to calendar",did:"I did it",closed:"Case closed. Well done.",appeal:"I object! Appeal",appealAsk:"You get one appeal. What did the court miss?",appealGo:"Submit appeal",card:"Share the verdict",again:"New case",skip:"Skip to the verdict",replay:"Play again",record:"Your record",tally:(n,d)=>`${n} tried, ${d} closed. Kept only in this browser. The prosecutor may bring these up.`,clear:"Clear my record",
-privacy:"What you say is sent to Sarvam AI to run the trial. This site doesn't store it.",fun:"A comedy court with AI voices, not legal advice. Check drafts before you send them.",
-e:{busy:"Too many cases right now. Wait a minute, then try again.",credits:"The court has used up its AI credits. Please try again later.",net:"Couldn't reach the court. Check your connection and try again.",mic:"The microphone isn't available. Allow it in your browser settings, or type instead.",quiet:"No words were heard. Try again closer to the microphone, or type instead.",upstream:"The court lost its papers. Please try again."},
-ex:["I haven't called my landlord about the leaking tap. I've been really busy.","I should reply to an old friend, but it's been two months and now it's awkward.","I'll update my resume after New Year. Nobody hires in December."],
-care:["Court is adjourned.","This matters more than any task. It sounds like you're carrying something very heavy, and you don't have to carry it alone.","If you might hurt yourself or are in danger, call 112 now. To talk to a trained counsellor, call Tele-MANAS. It's free, open day and night, and works in many Indian languages. If you can, tell someone near you how you feel.","Call Tele-MANAS: 14416","Outside India, find a local helpline"]},
-"hi-IN":{name:"हिन्दी",h:["आपके बहाने पर चलेगा ","मुकदमा","।"],lede:"बताइए क्या टाल रहे हैं और क्यों। बोलती हुई अदालत आपके बहाने पर बहस करेगी। फिर मुंशी आपको पहला कदम तैयार करके देगा।",ask:"क्या टाल रहे हैं, और बहाना क्या है?",go:"अदालत में पेश करें",mic:"बोलिए",stop:"रोकें",hearing:"सुन रहे हैं…",wait:"अदालत आपका बयान पढ़ रही है…",mute:"आवाज़ बंद",unmute:"आवाज़ चालू",prosecutor:"सरकारी वकील",defender:"आपका वकील",judge:"जज",clerk:"मुंशी",
-guilty:"बहाना खारिज",reduced:"आधा बहाना माफ़",accepted:"बहाना जायज़",dismissed:"मुकदमा खत्म",believe:"बहाना कितना भरोसेमंद है",yours:"आपकी सज़ा: दो मिनट",start:"2 मिनट शुरू करें",ready:"आपका पहला कदम तैयार है",blanks:"भेजने से पहले [कोष्ठक] वाली जगहें भर लें।",share:"शेयर करें",copy:"कॉपी करें",copied:"कॉपी हो गया",email:"ईमेल में खोलें",remind:"मुझे याद दिलाएँ",cal:"कैलेंडर में जोड़ें",did:"मैंने कर लिया",closed:"मुकदमा बंद। शाबाश!",appeal:"मुझे आपत्ति है! अपील",appealAsk:"एक अपील मिलेगी। अदालत से क्या छूट गया?",appealGo:"अपील दर्ज करें",card:"फ़ैसला शेयर करें",again:"नया मुकदमा",skip:"सीधे फ़ैसले पर जाएँ",replay:"फिर से सुनें",record:"आपका रिकॉर्ड",tally:(n,d)=>`${n} मुकदमे, ${d} बंद। यह सिर्फ़ इसी ब्राउज़र में है। वकील इन्हें याद दिला सकता है।`,clear:"मेरा रिकॉर्ड मिटाएँ",
-privacy:"मुकदमा चलाने के लिए आपकी बात Sarvam AI को भेजी जाती है। यह साइट उसे सेव नहीं करती।",fun:"यह AI आवाज़ों वाली मज़ाकिया अदालत है, कानूनी सलाह नहीं। भेजने से पहले मसौदा जाँच लें।",
-e:{busy:"अभी बहुत मुकदमे हैं। एक मिनट बाद फिर कोशिश करें।",credits:"अदालत के AI क्रेडिट खत्म हो गए हैं। बाद में कोशिश करें।",net:"अदालत से संपर्क नहीं हुआ। इंटरनेट जाँचकर फिर कोशिश करें।",mic:"माइक नहीं चल रहा। ब्राउज़र में अनुमति दें या टाइप करें।",quiet:"कुछ सुनाई नहीं दिया। माइक के पास बोलें या टाइप करें।",upstream:"अदालत के कागज़ खो गए। फिर कोशिश करें।"},
-ex:["मुझे जिम जाना था, लेकिन बाहर बहुत ठंड है।","बिजली के गलत बिल की शिकायत लिखनी है, पर समझ नहीं आता कहाँ से शुरू करूँ।","पुराने दोस्त को जवाब देना है, पर दो महीने हो गए और अब अजीब लगता है।"],
-care:["अदालत स्थगित है।","यह किसी भी काम से ज़्यादा ज़रूरी है। लगता है आप बहुत भारी बोझ उठा रहे हैं, और आपको इसे अकेले नहीं उठाना है।","अगर आप खुद को नुकसान पहुँचा सकते हैं या खतरे में हैं, तो अभी 112 पर कॉल करें। प्रशिक्षित काउंसलर से बात करने के लिए टेली-मानस पर कॉल करें। यह मुफ़्त है, दिन-रात खुला है और कई भारतीय भाषाओं में है। हो सके तो अपने किसी करीबी को बताएँ कि आप कैसा महसूस कर रहे हैं।","टेली-मानस को कॉल करें: 14416","भारत के बाहर की हेल्पलाइन खोजें"]},
-"te-IN":{name:"తెలుగు",h:["మీ సాకుపై ","విచారణ","!"],lede:"ఏం వాయిదా వేస్తున్నారో, ఎందుకో చెప్పండి. మాట్లాడే కోర్టు మీ సాకుపై వాదిస్తుంది. తర్వాత గుమస్తా మొదటి అడుగును సిద్ధం చేసి ఇస్తారు.",ask:"ఏం వాయిదా వేస్తున్నారు? మీ సాకు ఏమిటి?",go:"కోర్టుకు తీసుకెళ్లండి",mic:"మాట్లాడండి",stop:"ఆపండి",hearing:"వింటున్నాం…",wait:"కోర్టు మీ వాంగ్మూలం చదువుతోంది…",mute:"శబ్దం ఆపు",unmute:"శబ్దం పెట్టు",prosecutor:"ప్రాసిక్యూటర్",defender:"మీ లాయర్",judge:"జడ్జి",clerk:"గుమస్తా",
-guilty:"సాకు చెల్లదు",reduced:"సగం మన్నించారు",accepted:"సరైన కారణమే",dismissed:"కేసు కొట్టివేత",believe:"సాకు ఎంత నమ్మదగినది",yours:"మీ శిక్ష: రెండు నిమిషాలు",start:"2 నిమిషాలు మొదలుపెట్టండి",ready:"మీ మొదటి అడుగు సిద్ధం",blanks:"పంపే ముందు [బ్రాకెట్లలో] ఉన్నవి నింపండి.",share:"షేర్ చేయండి",copy:"కాపీ చేయండి",copied:"కాపీ అయింది",email:"ఈమెయిల్‌లో తెరవండి",remind:"నాకు గుర్తు చేయండి",cal:"క్యాలెండర్‌లో చేర్చండి",did:"నేను చేశాను",closed:"కేసు ముగిసింది. శభాష్!",appeal:"అభ్యంతరం! అప్పీల్",appealAsk:"ఒక్క అప్పీల్ ఉంది. కోర్టు ఏం గమనించలేదు?",appealGo:"అప్పీల్ చేయండి",card:"తీర్పును షేర్ చేయండి",again:"కొత్త కేసు",skip:"నేరుగా తీర్పుకు",replay:"మళ్లీ వినండి",record:"మీ రికార్డు",tally:(n,d)=>`${n} కేసులు, ${d} ముగిశాయి. ఇవి ఈ బ్రౌజర్‌లోనే ఉంటాయి. ప్రాసిక్యూటర్ వీటిని గుర్తు చేయవచ్చు.`,clear:"నా రికార్డు తొలగించండి",
-privacy:"విచారణ కోసం మీ మాటలు Sarvam AIకి వెళ్తాయి. ఈ సైట్ వాటిని సేవ్ చేయదు.",fun:"ఇది AI గొంతులతో సరదా కోర్టు, న్యాయ సలహా కాదు. పంపే ముందు సరిచూసుకోండి.",
-e:{busy:"ఇప్పుడు కేసులు ఎక్కువగా ఉన్నాయి. ఒక నిమిషం తర్వాత ప్రయత్నించండి.",credits:"కోర్టు AI క్రెడిట్లు అయిపోయాయి. తర్వాత ప్రయత్నించండి.",net:"కోర్టును చేరలేకపోయాం. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.",mic:"మైక్ పనిచేయడం లేదు. బ్రౌజర్‌లో అనుమతించండి లేదా టైప్ చేయండి.",quiet:"మాటలు వినిపించలేదు. మైక్ దగ్గరగా మాట్లాడండి లేదా టైప్ చేయండి.",upstream:"కోర్టు కాగితాలు పోయాయి. మళ్లీ ప్రయత్నించండి."},
-ex:["పరీక్షకు చదవాలి, కానీ ముందు ఒక్క సినిమా చూద్దాం అనుకున్నాను.","నా గది శుభ్రం చేయాలి, కానీ అది చాలా పెద్ద పని. ఆదివారం చేస్తాను.","ఇంటి ఓనర్‌కు ఫోన్ చేయాలి, కానీ ఎలా మొదలుపెట్టాలో తెలియడం లేదు."],
-care:["కోర్టు వాయిదా పడింది.","ఏ పని కన్నా ఇదే ముఖ్యం. మీరు చాలా బరువు మోస్తున్నట్టు అనిపిస్తోంది. దాన్ని ఒంటరిగా మోయాల్సిన అవసరం లేదు.","మీకు మీరు హాని చేసుకునే అవకాశం ఉంటే లేదా ప్రమాదంలో ఉంటే, ఇప్పుడే 112కు కాల్ చేయండి. శిక్షణ పొందిన కౌన్సెలర్‌తో మాట్లాడటానికి టెలి-మానస్‌కు కాల్ చేయండి. ఇది ఉచితం, పగలూ రాత్రీ పనిచేస్తుంది, అనేక భారతీయ భాషల్లో ఉంది. వీలైతే మీ దగ్గరివారికి మీ బాధ చెప్పండి.","టెలి-మానస్‌కు కాల్: 14416","భారత్ వెలుపల హెల్ప్‌లైన్ వెతకండి"]},
-"ta-IN":{name:"தமிழ்",h:["உங்கள் சாக்குக்கு ","விசாரணை","!"],lede:"எதைத் தள்ளிப்போடுகிறீர்கள், ஏன் என்று சொல்லுங்கள். பேசும் நீதிமன்றம் உங்கள் சாக்கை விசாரிக்கும். பிறகு எழுத்தர் முதல் படியைத் தயாராகத் தருவார்.",ask:"எதைத் தள்ளிப்போடுகிறீர்கள்? என்ன சாக்கு?",go:"நீதிமன்றத்துக்குப் போகலாம்",mic:"பேசுங்கள்",stop:"நிறுத்து",hearing:"கேட்கிறோம்…",wait:"நீதிமன்றம் உங்கள் வாக்குமூலத்தைப் படிக்கிறது…",mute:"ஒலியை நிறுத்து",unmute:"ஒலியை இயக்கு",prosecutor:"அரசு வழக்கறிஞர்",defender:"உங்கள் வழக்கறிஞர்",judge:"நீதிபதி",clerk:"எழுத்தர்",
-guilty:"சாக்கு நிராகரிப்பு",reduced:"பாதி மன்னிப்பு",accepted:"நியாயமான காரணம்",dismissed:"வழக்கு தள்ளுபடி",believe:"சாக்கு எவ்வளவு நம்பத்தக்கது",yours:"உங்கள் தண்டனை: இரண்டு நிமிடம்",start:"2 நிமிடம் தொடங்கு",ready:"உங்கள் முதல் படி தயார்",blanks:"அனுப்பும் முன் [அடைப்புக்குறி] உள்ள இடங்களை நிரப்புங்கள்.",share:"பகிர்",copy:"நகலெடு",copied:"நகலெடுக்கப்பட்டது",email:"மின்னஞ்சலில் திற",remind:"நினைவூட்டும் நேரம்",cal:"நாட்காட்டியில் சேர்",did:"முடித்துவிட்டேன்",closed:"வழக்கு முடிந்தது. சபாஷ்!",appeal:"ஆட்சேபணை! மேல்முறையீடு",appealAsk:"ஒரு மேல்முறையீடு உண்டு. நீதிமன்றம் எதைக் கவனிக்கவில்லை?",appealGo:"மேல்முறையீடு செய்",card:"தீர்ப்பைப் பகிர்",again:"புதிய வழக்கு",skip:"நேராகத் தீர்ப்புக்கு",replay:"மீண்டும் கேள்",record:"உங்கள் பதிவு",tally:(n,d)=>`${n} வழக்குகள், ${d} முடிந்தன. இவை இந்த உலாவியில் மட்டுமே உள்ளன. வழக்கறிஞர் இவற்றை நினைவூட்டலாம்.`,clear:"என் பதிவை அழி",
-privacy:"விசாரணைக்காக நீங்கள் சொல்வது Sarvam AI-க்கு அனுப்பப்படும். இந்தத் தளம் அதைச் சேமிக்காது.",fun:"இது AI குரல்கள் கொண்ட நகைச்சுவை நீதிமன்றம், சட்ட ஆலோசனை அல்ல. அனுப்பும் முன் சரிபாருங்கள்.",
-e:{busy:"இப்போது வழக்குகள் அதிகம். ஒரு நிமிடம் கழித்து முயலுங்கள்.",credits:"நீதிமன்றத்தின் AI கிரெடிட் தீர்ந்துவிட்டது. பிறகு முயலுங்கள்.",net:"நீதிமன்றத்தை அடைய முடியவில்லை. இணையத்தைச் சரிபார்த்து முயலுங்கள்.",mic:"மைக் இயங்கவில்லை. உலாவியில் அனுமதியுங்கள் அல்லது தட்டச்சு செய்யுங்கள்.",quiet:"எதுவும் கேட்கவில்லை. மைக் அருகே பேசுங்கள் அல்லது தட்டச்சு செய்யுங்கள்.",upstream:"நீதிமன்றத்தின் காகிதங்கள் தொலைந்தன. மீண்டும் முயலுங்கள்."},
-ex:["வங்கிக்கு போன் செய்ய வேண்டும், ஆனால் எப்போதும் காத்திருக்க வைப்பார்கள்.","உடற்பயிற்சி செய்ய வேண்டும், ஆனால் திங்கட்கிழமை தொடங்கலாம் என்று நினைத்தேன்.","பழைய நண்பருக்குப் பதில் அனுப்ப வேண்டும், ஆனால் இப்போது சங்கடமாக இருக்கிறது."],
-care:["நீதிமன்றம் ஒத்திவைக்கப்பட்டது.","எந்த வேலையையும் விட இதுவே முக்கியம். நீங்கள் பெரிய பாரத்தைச் சுமப்பது போல் தெரிகிறது. அதைத் தனியாகச் சுமக்க வேண்டியதில்லை.","உங்களுக்கு நீங்களே தீங்கு செய்யக்கூடும் என்றாலோ ஆபத்தில் இருந்தாலோ, இப்போதே 112-ஐ அழையுங்கள். பயிற்சி பெற்ற ஆலோசகரிடம் பேச டெலி-மானஸை அழையுங்கள். இது இலவசம், இரவும் பகலும் இயங்கும், பல இந்திய மொழிகளில் உள்ளது. முடிந்தால் நெருங்கிய ஒருவரிடம் சொல்லுங்கள்.","டெலி-மானஸ் அழைக்க: 14416","இந்தியாவுக்கு வெளியே உதவி எண் தேட"]}};
-const $=id=>document.getElementById(id),el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
-const btn=(text,cls,fn)=>{const b=el("button",cls,text);b.type="button";b.onclick=fn;return b};
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let lang=store.get("lang","")||["hi","te","ta"].map(l=>navigator.language.startsWith(l)&&l+"-IN").find(Boolean)||"en-IN";if(!T[lang])lang="en-IN";
-let t=T[lang],muted=store.get("muted",false),run=0,tick=0;
-const player=new Audio();
-// One short silent clip played on a tap lets phones play the court's voices later.
-const SILENCE="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
-
-function paint(){
-  t=T[lang];document.documentElement.lang=lang.slice(0,2);
-  document.querySelectorAll("[data-t]").forEach(n=>n.textContent=t[n.dataset.t]);
-  $("title").replaceChildren(t.h[0],el("em","",t.h[1]),t.h[2]);
-  document.querySelectorAll(".mic:not(.on) span:last-child").forEach(n=>n.textContent=t.mic);
-  $("mute").textContent=muted?t.unmute:t.mute;$("mute").setAttribute("aria-pressed",muted);
-  $("chips").replaceChildren(...t.ex.map(x=>btn(x,"",()=>{$("say").value=x;$("say").focus()})));
-  record();
-}
-Object.entries(T).forEach(([code,v])=>{const l=el("label"),i=el("input"),s=el("span","",v.name);i.type="radio";i.name="lang";i.checked=code===lang;s.lang=code.slice(0,2);
-  i.onchange=()=>{lang=code;store.set("lang",code);paint()};l.append(i,s);$("langs").append(l)});
-$("mute").onclick=()=>{muted=!muted;store.set("muted",muted);player.muted=muted;paint()};player.muted=muted;
-
-function record(){const c=store.get("cases",[]);$("record").hidden=!c.length||$("home").hidden;$("tally").textContent=t.tally(c.length,c.filter(x=>x.done).length);
-  $("cases").replaceChildren(...c.slice(0,5).map(x=>{const li=el("li");li.append(el("span","",x.task),el("span",x.done?"done":"small",x.done?"✓":t[x.verdict]));return li}))}
-$("clear").onclick=()=>{store.set("cases",[]);record()};
-
-function fail(code){$("error").textContent=t.e[code]||t.e.upstream;$("error").hidden=false;$("error").scrollIntoView({block:"nearest"})}
-async function api(path,body){let r;try{r=await fetch(path,body instanceof FormData?{method:"POST",body}:{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})}catch{throw"net"}
-  if(!r.ok){const d=await r.json().catch(()=>({}));throw typeof d.detail==="string"?d.detail:"upstream"}return r}
-
-// --- microphone: tap to start, tap to stop
-let rec=null;
-document.addEventListener("click",async e=>{
-  const b=e.target.closest(".mic");if(!b)return;
-  if(rec){rec.stop();return}
-  $("error").hidden=true;player.pause();let stream;b.disabled=true;
-  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch{fail("mic");return}finally{b.disabled=false}
-  const type=["audio/webm;codecs=opus","audio/mp4"].find(x=>MediaRecorder.isTypeSupported(x)),parts=[],label=b.lastElementChild,box=$(b.dataset.for);
-  rec=new MediaRecorder(stream,type?{mimeType:type}:{});rec.ondataavailable=x=>parts.push(x.data);
-  const cap=setTimeout(()=>rec?.stop(),28000);
-  rec.onstop=async()=>{const mime=rec.mimeType;rec=null;clearTimeout(cap);stream.getTracks().forEach(x=>x.stop());b.classList.remove("on");b.disabled=true;label.textContent=t.hearing;
-    try{const f=new FormData();f.append("file",new Blob(parts,{type:mime}),"speech");f.append("lang",lang);const{text}=await(await api("/api/hear",f)).json();if(text)box.value=(box.value+" "+text).trim().slice(0,box.maxLength);else fail("quiet")}
-    catch(x){fail(x)}finally{b.disabled=false;label.textContent=t.mic;box.focus()}};
-  rec.start();b.classList.add("on");label.textContent=t.stop;
-});
-
-// --- trial
-$("form").onsubmit=e=>{e.preventDefault();const s=$("say").value.trim();if(s.length>2)hold(s)};
-async function hold(testimony,appeal=""){
-  const id=++run;clearInterval(tick);player.pause();player.src=SILENCE;player.play().catch(()=>{});
-  $("error").hidden=true;$("home").hidden=true;$("record").hidden=true;$("court").hidden=true;$("wait").hidden=false;scrollTo(0,0);
-  const cases=store.get("cases",[]),past=(appeal?cases.slice(1):cases).slice(0,5).map(c=>`${c.task}: "${c.said}"`.slice(0,200));
-  let r;try{r=await(await api("/api/trial",{testimony,lang,past,appeal})).json()}
-  catch(x){if(id===run){$("wait").hidden=true;$("home").hidden=false;$("say").value=testimony;fail(x);record()}return}
-  if(id!==run)return;$("wait").hidden=true;$("court").hidden=false;
-  if(r.verdict==="adjourned"){if(appeal)store.set("cases",cases.slice(1));return care()}
-  // Illness and grief never become evidence for later jokes.
-  const rest=appeal?cases.slice(1):cases;
-  store.set("cases",r.verdict==="dismissed"?rest:[{task:r.task,said:testimony.slice(0,120),verdict:r.verdict,done:false},...rest].slice(0,30));
-  show(r,testimony,appeal,id);
-}
-function care(){player.pause();const c=$("court"),box=el("div","card"),call=el("a","btn solid",t.care[3]),out=el("a","btn",t.care[4]),row=el("div","row");
-  call.href="tel:14416";out.href="https://findahelpline.com";out.target="_blank";out.rel="noopener";row.append(call,out);
-  const h=el("h2","",t.care[0]);h.tabIndex=-1;box.append(h,el("p","",t.care[1]),el("p","",t.care[2]),row);c.className="kind";c.replaceChildren(el("p"),box,btn(t.again,"quiet",home));$("say").value="";h.focus()}
-function home(){run++;clearInterval(tick);player.pause();$("court").hidden=true;$("home").hidden=false;$("say").value="";record();scrollTo(0,0);$("say").focus()}
-
-function show(r,testimony,appeal,id){
-  const c=$("court"),kind=r.verdict==="dismissed";c.className=kind?"kind":"";c.replaceChildren(el("p","small",r.task));
-  const role=(who,cls,text)=>{const n=el("article","card role "+cls),p=el("p","",text);n.append(el("b","",t[who]),p);c.append(n);return n};
-  const lines=[];
-  if(!kind){lines.push(["prosecutor",r.prosecutor,role("prosecutor","p",r.prosecutor)],["defender",r.defender,role("defender","d",r.defender)])}
-  const judge=role("judge","j",r.judge);lines.push(["judge",r.judge,judge]);
-  const v=el("section","card role j verdict");v.append(el("div","stamp",t[r.verdict]));
-  if(!kind){const m=el("meter");m.min=0;m.max=100;m.value=r.believable;m.setAttribute("aria-label",t.believe);v.append(m,el("div","small",`${t.believe}: ${r.believable}%`))}
-  const s=el("section","card role c");const line=el("p","sentence",r.sentence);s.append(el("b","",kind?t.clerk:t.yours),line);
-  if(!kind){const row=el("div","row"),time=el("span","time","2:00");time.setAttribute("role","timer");
-    row.append(btn(t.start,"solid",e=>{e.target.disabled=true;const end=Date.now()+120000;clearInterval(tick);tick=setInterval(()=>{const left=Math.max(0,Math.ceil((end-Date.now())/1000));time.textContent=`${left/60|0}:${String(left%60).padStart(2,"0")}`;if(!left){clearInterval(tick);e.target.disabled=false}},250)}),time);s.append(row)}
-  lines.push(["clerk",r.sentence,s]);
-  const w=work(r,kind),end=el("div","row role");
-  if(!kind){end.append(btn(t.did,"primary",e=>{const all=store.get("cases",[]);if(all[0])all[0].done=true;store.set("cases",all);clearInterval(tick);e.target.replaceWith(el("strong","done",t.closed))}),btn(t.card,"",()=>poster(r)));if(!appeal)end.append(btn(t.appeal,"",()=>{ap.hidden=false;ta.focus()}))}
-  end.append(btn(t.replay,"quiet",()=>perform(lines,id,true)),btn(t.again,"quiet",home));
-  const ap=el("section","card"),box=el("div","box"),ta=el("textarea"),lab=el("label","small",t.appealAsk),mic=btn(null,"mic",null),row=el("div","row");ap.hidden=true;ta.id="appeal";ta.maxLength=500;ta.rows=3;lab.htmlFor="appeal";
-  mic.dataset.for="appeal";mic.append(el("span","dot"),el("span","",t.mic));row.append(mic,btn(t.appealGo,"solid",()=>{if(ta.value.trim())hold(testimony,ta.value.trim())}));box.append(lab,ta);ap.append(box,row);
-  const skip=btn(t.skip,"quiet",()=>{run++;id=run;player.pause();reveal()});
-  const reveal=()=>{skip.remove();c.querySelectorAll(".role").forEach(n=>{n.classList.add("in");n.classList.remove("talk");n.inert=false})};
-  c.append(v,s,w,end,ap,skip);c.querySelectorAll(".role").forEach(n=>n.inert=true);
-  judge.after(v);perform(lines,id,false,v).then(ok=>ok&&reveal());
-}
-async function perform(lines,id,again,stamp){
-  const clips=muted?[]:lines.map(([role,text])=>api("/api/speak",{text:text.slice(0,600),role,lang}).then(r=>r.blob()).catch(()=>null));
-  for(const[i,[,text,node]]of lines.entries()){
-    if(id!==run)return false;
-    node.classList.add("in","talk");node.inert=false;if(!again)node.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
-    const clip=await clips[i];if(id!==run)return false;
-    const read=()=>new Promise(r=>setTimeout(r,Math.min(7000,900+text.length*38)));
-    if(clip&&!muted){const url=URL.createObjectURL(clip);player.src=url;const over=new Promise(r=>{player.onended=()=>r(true);player.onerror=()=>r(false);player.onpause=()=>player.ended||r(true)});
-      const played=await player.play().then(()=>over,()=>false);URL.revokeObjectURL(url);if(!played&&id===run)await read()}
-    else await read();
-    node.classList.remove("talk");if(id!==run)return false;
-    if(stamp&&i===lines.length-2)stamp.classList.add("in");
-  }return true}
-
-function work(r,kind){
-  const w=el("section","card role c"),box=el("div","box"),ta=el("textarea"),row=el("div","row");ta.value=r.draft;ta.rows=Math.min(14,Math.ceil(r.draft.length/38)+r.draft.split("\n").length);ta.setAttribute("aria-label",t.ready);box.append(ta);
-  w.append(el("b","",t.clerk),el("h2","",t.ready));if(/\[/.test(r.draft))w.append(el("p","small",t.blanks));
-  row.append(btn(t.share,"solid",()=>{if(navigator.share)navigator.share({text:ta.value}).catch(()=>{});else open("https://wa.me/?text="+encodeURIComponent(ta.value),"_blank","noopener")}),
-    btn(t.copy,"",async e=>{try{await navigator.clipboard.writeText(ta.value)}catch{ta.select();document.execCommand("copy")}e.target.textContent=t.copied;setTimeout(()=>e.target.textContent=t.copy,1500)}));
-  if(r.draft_kind==="email")row.append(btn(t.email,"",()=>{const m=ta.value.match(/^[^\n:：]{2,20}[:：]\s*(.+)\n+([\s\S]*)$/);location.href="mailto:?subject="+encodeURIComponent(m?m[1]:r.task)+"&body="+encodeURIComponent(m?m[2]:ta.value)}));
-  w.append(box,row);
-  if(!kind){const when=el("input"),lab=el("label","small",t.remind),b2=el("div","box"),row2=el("div","row"),d=new Date(Date.now()+36e5);d.setMinutes(0,0,0);when.type="datetime-local";when.id="when";lab.htmlFor="when";when.value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);b2.append(lab,when);
-    row2.append(b2,btn(t.cal,"",()=>{const at=new Date(when.value);if(isNaN(at))return;save(new Blob([ics(r.task,r.sentence+"\n\n"+ta.value,at)],{type:"text/calendar"}),"bahana-court.ics")}));w.append(row2)}
-  return w}
-function ics(title,body,at){const z=d=>d.toISOString().replace(/[-:]|\.\d+/g,""),x=s=>s.replace(/[\\;,]/g,"\\$&").replace(/\r?\n/g,"\\n");
-  // Lines are folded at 20 characters: always under the format's 75-byte limit, even in Indian scripts.
-  const fold=l=>[...l].reduce((a,c)=>{if(a.at(-1).length>=20)a.push("");a[a.length-1]+=c;return a},[""]).join("\r\n ");
-  return["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Bahana Court//EN","BEGIN:VEVENT","UID:"+Date.now()+"@bahana-court","DTSTAMP:"+z(new Date),"DTSTART:"+z(at),"DTEND:"+z(new Date(+at+6e5)),"SUMMARY:"+x(title),"DESCRIPTION:"+x(body),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+x(title),"TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR"].map(fold).join("\r\n")}
-function save(blob,name){const a=el("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-function poster(r){
-  const k=document.createElement("canvas"),g=k.getContext("2d");k.width=1080;k.height=1350;const font=(w,s)=>`${w} ${s}px Geist,system-ui,sans-serif`;
-  g.fillStyle="#000";g.fillRect(0,0,1080,1350);const grad=g.createLinearGradient(0,0,1080,0);["#fb923c","#f43f5e","#a855f7","#38bdf8"].forEach((c,i)=>grad.addColorStop(i/3,c));g.fillStyle=grad;g.fillRect(0,0,1080,14);
-  const wrap=(text,y,size,color,weight=500,max=5)=>{g.font=font(weight,size);g.fillStyle=color;const rows=[""];for(const w of text.split(/\s+/)){const next=(rows.at(-1)+" "+w).trim();if(g.measureText(next).width>920&&rows.at(-1))rows.push(w);else rows[rows.length-1]=next}
-    if(rows.length>max){rows.length=max;rows[max-1]+="…"}rows.forEach((x,i)=>g.fillText(x,80,y+i*size*1.4));return y+rows.length*size*1.4};
-  let y=wrap("Bahana Court",110,40,"#a3a3b0");y=wrap(t[r.verdict],y+80,92,grad,700,2);y=wrap(r.task,y+4,44,"#f2f2f5",600,2);y=wrap(t.prosecutor,y+50,30,"#fb7185");y=wrap(r.prosecutor,y+6,40,"#f2f2f5",400,8);y=wrap(t.yours,y+40,30,"#34d399");wrap(r.sentence,y+6,40,"#f2f2f5",600,3);
-  wrap(`${t.believe}: ${r.believable}%`,1290,30,"#a3a3b0",500,1);
-  k.toBlob(b=>{const f=new File([b],"bahana-court.png",{type:"image/png"});if(navigator.canShare?.({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else save(b,f.name)})}
-paint();
-</script>
+<script src="strings.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

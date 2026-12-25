@@ -3,4 +3,5 @@
 __pycache__
 *.wav
 test_app.py
+evals
 .pytest_cache

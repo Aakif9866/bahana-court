@@ -57,5 +57,5 @@ def run(case):
 
 if __name__ == "__main__":
     court.LIMIT_PER_MIN = 10_000
-    with ThreadPoolExecutor(5) as pool:
+    with ThreadPoolExecutor(4) as pool:
         print(*pool.map(run, CASES), sep="\n")
