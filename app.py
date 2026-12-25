@@ -93,7 +93,7 @@ def verdict(believable: float, genuine: float, distress: float, text: str) -> st
 SENTENCE = ("sentence", "One small physical action in {L} that takes about two minutes and starts the task. If the draft is a message, email or script, the action is to send or use it")
 DRAFT_KIND = ("draft_kind", "One of: message, email, call_script, notes, checklist. Choose checklist only for physical tasks such as cleaning or exercise")
 DRAFT = ("draft", "Real work, already done for the user in {L}: the complete message, email or call script they need. For writing or study tasks (notes), write the actual opening content, not instructions: for a resume, a 2-line profile and 3 example achievement lines with blanks; for study, 4 quick self-test questions that work for any chapter. For a physical task, 3 tiny steps in order. Polite, specific to their situation, no jokes, no court talk. Unknown details go in square brackets, with the label written in {L}")
-TASK = ("task", "The task being avoided, in {L}, at most 6 words")
+TASK = ("task", "The task itself as something to do, in {L}, at most 6 words, like a to-do item. Never write that it is being avoided")
 COURT = [
     TASK,
     ("prosecutor", "Prosecutor, addressing the judge, in {L}. Two short spoken sentences. Call the user '{accused}', never '{client}'. Take the excuse literally and push it to an absurd, vivid picture. If past cases are listed, use the most similar one as evidence; if none, say nothing about the past"),
